@@ -17,6 +17,30 @@ npm run build    # 타입 검사 + 빌드 → dist/
 npm run preview  # 빌드 결과 확인
 ```
 
+## 음성 파일
+
+마스코트 대사와 단어 음성은 미리 만든 mp3(`public/assets/voice/ko/`)를 재생해요. 대사 글자는 `src/core/voice/ko.json`과 각 게임 폴더의 `ko.json`에 있어요.
+
+대사를 고치거나 추가했을 때:
+
+```bash
+pip install sherpa-onnx soundfile numpy        # + ffmpeg
+# 합성 모델(Supertonic 3)과 한국어 인식 모델을 한 번 내려받아 풀어 둔다 (주소는 scripts/voice/generate.py, verify.py 맨 위)
+python3 scripts/voice/generate.py --model <합성 모델 폴더> --asr <인식 모델 폴더>   # 없는 파일만 생성
+python3 scripts/voice/verify.py --asr <인식 모델 폴더>                              # 되받아쓰기로 점검
+npm run check:voice                                                                # 모든 대사에 파일이 있는지 (CI에서도 실행)
+```
+
+- 생성기는 대사마다 후보를 여러 개 만들어 되받아쓰기 점수가 가장 좋은 것을 고르고, 고른 설정을 `scripts/voice/choices.json`에 적어 둬요. `--asr` 없이 돌리면 그 기록대로 똑같이 다시 만들어요.
+- 글자와 다르게 읽혀야 하는 대사(의성어 등)는 `scripts/voice/speak.json`에 적어요.
+- 직접 녹음한 목소리로 바꾸려면 같은 이름의 mp3로 덮어쓰기만 하면 돼요.
+
+## 점검
+
+```bash
+npm run build && npm run smoke   # 브라우저로 시작 → 다섯 건물 미션 → 스티커 → 설정까지 한 번에 확인
+```
+
 ## 안드로이드 앱
 
 `main`에 push하면 GitHub Actions가 테스트용 APK를 만들어 Releases에 올려요. Play 스토어용 서명 AAB는 `npm run build:app` 후 Android Studio에서 만들어요. 자세한 순서는 [docs/앱빌드.md](docs/앱빌드.md)에 있어요.
@@ -41,4 +65,4 @@ npm run preview  # 빌드 결과 확인
 - [x] 10. 미술관
 - [x] 11. PWA·오프라인
 - [~] 12. 앱 빌드: 안드로이드 프로젝트 생성, 테스트용 APK는 GitHub Actions가 자동 생성(Releases). Play용 서명 AAB만 남음 ([docs/앱빌드.md](docs/앱빌드.md))
-- [ ] 13. 점검
+- [~] 13. 점검: `npm run smoke`로 자동 점검 가능. 실기기·아이 테스트는 남음

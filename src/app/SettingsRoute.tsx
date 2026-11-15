@@ -15,12 +15,14 @@ export function SettingsRoute() {
 
   return (
     <motion.div
-      className="relative h-full w-full overflow-y-auto bg-gray-50 text-gray-800"
+      className="relative h-full w-full overflow-hidden bg-gray-50 text-gray-800"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
       <HomeButton onClick={() => navigate('/')} />
+      {/* 집 버튼은 고정하고 내용만 스크롤한다 */}
+      <div className="h-full overflow-y-auto">
       <div className="mx-auto flex max-w-xl flex-col gap-6 px-6 pt-20 pb-10">
         <h1 className="text-3xl">부모 설정</h1>
 
@@ -107,6 +109,7 @@ export function SettingsRoute() {
             앱 삭제로 모두 지울 수 있어요.
           </p>
         </section>
+      </div>
       </div>
     </motion.div>
   )

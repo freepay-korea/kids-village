@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "build:app": "VITE_BASE=/ npm run build && npx cap sync android",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "check:voice": "node scripts/check-voice.mjs",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@capacitor/app": "^7.1.2",
@@ -31,6 +33,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "playwright-core": "1.56",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
     "vite": "^7.3.7",

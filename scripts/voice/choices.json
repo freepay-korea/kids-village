@@ -1,0 +1,582 @@
+{
+  "welcome": {
+    "seed": 23,
+    "say": "어서 와! 아이 게임 마을이야!",
+    "speed": 0.8
+  },
+  "enter.garage": {
+    "seed": 11,
+    "say": "여기는 부릉부릉 차고야!",
+    "speed": 0.67
+  },
+  "enter.word-school": {
+    "seed": 11,
+    "say": "여기는 콕콕 단어 학교야!",
+    "speed": 0.8
+  },
+  "enter.farm": {
+    "seed": 11,
+    "say": "여기는 동물 농장이야!",
+    "speed": 0.67
+  },
+  "enter.balloon-park": {
+    "seed": 11,
+    "say": "여기는 풍선 공원이야!",
+    "speed": 0.7
+  },
+  "enter.art-museum": {
+    "seed": 11,
+    "say": "여기는 미술관이야!",
+    "speed": 0.61
+  },
+  "stickerbook": {
+    "seed": 11,
+    "say": "내가 모은 스티커야!",
+    "speed": 0.65
+  },
+  "soon": {
+    "seed": 11,
+    "say": "곧 열려요!",
+    "speed": 0.8
+  },
+  "great": {
+    "seed": 11,
+    "say": "잘했어!",
+    "speed": 0.7
+  },
+  "again": {
+    "seed": 11,
+    "say": "다시 찾아볼까?",
+    "speed": 0.8
+  },
+  "hint": {
+    "seed": 11,
+    "say": "여기 있네!",
+    "speed": 0.7
+  },
+  "sticker": {
+    "seed": 11,
+    "say": "스티커를 받았어!",
+    "speed": 0.63
+  },
+  "rest": {
+    "seed": 11,
+    "say": "이제 쉬어볼까?",
+    "speed": 0.8
+  },
+  "art.pick": {
+    "seed": 11,
+    "say": "색을 골라서 칸을 톡톡 눌러 봐!",
+    "speed": 0.8
+  },
+  "art.stamp": {
+    "seed": 89,
+    "say": "도장, 콩콩!",
+    "speed": 0.8
+  },
+  "art.done": {
+    "seed": 11,
+    "say": "와, 멋진 그림이 완성됐다!",
+    "speed": 0.8
+  },
+  "art.gallery": {
+    "seed": 11,
+    "say": "내가 그린 그림들이야!",
+    "speed": 0.61
+  },
+  "balloon.red": {
+    "seed": 11,
+    "say": "빨강!",
+    "speed": 0.7
+  },
+  "balloon.mission.red.1": {
+    "seed": 37,
+    "say": "빨간 풍선 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.red.2": {
+    "seed": 11,
+    "say": "빨간 풍선 두 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.red.3": {
+    "seed": 11,
+    "say": "빨간 풍선 세 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.blue": {
+    "seed": 11,
+    "say": "파랑!",
+    "speed": 0.7
+  },
+  "balloon.mission.blue.1": {
+    "seed": 37,
+    "say": "파란 풍선 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.blue.2": {
+    "seed": 23,
+    "say": "파란 풍선 두 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.blue.3": {
+    "seed": 11,
+    "say": "파란 풍선 세 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.yellow": {
+    "seed": 11,
+    "say": "노랑.",
+    "speed": 0.7
+  },
+  "balloon.mission.yellow.1": {
+    "seed": 89,
+    "say": "노란 풍선 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.yellow.2": {
+    "seed": 41,
+    "say": "노란 풍선 두 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.yellow.3": {
+    "seed": 11,
+    "say": "노란 풍선 세 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.green": {
+    "seed": 11,
+    "say": "초록!",
+    "speed": 0.7
+  },
+  "balloon.mission.green.1": {
+    "seed": 59,
+    "say": "초록 풍선 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.green.2": {
+    "seed": 23,
+    "say": "초록 풍선 두 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.green.3": {
+    "seed": 11,
+    "say": "초록 풍선 세 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.purple": {
+    "seed": 11,
+    "say": "보라!",
+    "speed": 0.7
+  },
+  "balloon.mission.purple.1": {
+    "seed": 23,
+    "say": "보라 풍선 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.purple.2": {
+    "seed": 23,
+    "say": "보라 풍선 두 개 터뜨려!",
+    "speed": 0.7
+  },
+  "balloon.mission.purple.3": {
+    "seed": 11,
+    "say": "보라 풍선 세 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.orange": {
+    "seed": 11,
+    "say": "주황!",
+    "speed": 0.7
+  },
+  "balloon.mission.orange.1": {
+    "seed": 11,
+    "say": "주황 풍선 터뜨려!",
+    "speed": 0.7
+  },
+  "balloon.mission.orange.2": {
+    "seed": 11,
+    "say": "주황 풍선 두 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.orange.3": {
+    "seed": 11,
+    "say": "주황 풍선 세 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.pink": {
+    "seed": 11,
+    "say": "분홍.",
+    "speed": 0.7
+  },
+  "balloon.mission.pink.1": {
+    "seed": 59,
+    "say": "분홍 풍선 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.pink.2": {
+    "seed": 11,
+    "say": "분홍 풍선 두 개 터뜨려!",
+    "speed": 0.8
+  },
+  "balloon.mission.pink.3": {
+    "seed": 23,
+    "say": "분홍 풍선 세 개 터뜨려!",
+    "speed": 0.8
+  },
+  "farm.who": {
+    "seed": 11,
+    "say": "누구 소리지?",
+    "speed": 0.65
+  },
+  "farm.cow": {
+    "seed": 37,
+    "say": "음메에~ 소!",
+    "speed": 0.8
+  },
+  "farm.cow.sound": {
+    "seed": 11,
+    "say": "음메에~",
+    "speed": 0.7
+  },
+  "farm.pig": {
+    "seed": 11,
+    "say": "꿀꿀~ 돼지!",
+    "speed": 0.8
+  },
+  "farm.pig.sound": {
+    "seed": 11,
+    "say": "꿀꿀~",
+    "speed": 0.7
+  },
+  "farm.chick": {
+    "seed": 11,
+    "say": "삐약삐약~ 병아리!",
+    "speed": 0.8
+  },
+  "farm.chick.sound": {
+    "seed": 11,
+    "say": "삐약삐약~",
+    "speed": 0.7
+  },
+  "farm.sheep": {
+    "seed": 11,
+    "say": "매에에~ 양!",
+    "speed": 0.8
+  },
+  "farm.sheep.sound": {
+    "seed": 41,
+    "say": "매에에~",
+    "speed": 0.7
+  },
+  "farm.duck": {
+    "seed": 11,
+    "say": "꽥, 꽥! 오리!",
+    "speed": 0.8
+  },
+  "farm.duck.sound": {
+    "seed": 11,
+    "say": "꽥꽥~",
+    "speed": 0.7
+  },
+  "farm.horse": {
+    "seed": 11,
+    "say": "히힝~ 말!",
+    "speed": 0.8
+  },
+  "farm.horse.sound": {
+    "seed": 37,
+    "say": "히히힝~",
+    "speed": 0.7
+  },
+  "farm.dog": {
+    "seed": 11,
+    "say": "멍멍~ 강아지!",
+    "speed": 0.8
+  },
+  "farm.dog.sound": {
+    "seed": 23,
+    "say": "멍멍!",
+    "speed": 0.7
+  },
+  "farm.cat": {
+    "seed": 11,
+    "say": "야옹~ 고양이!",
+    "speed": 0.8
+  },
+  "farm.cat.sound": {
+    "seed": 11,
+    "say": "야옹~",
+    "speed": 0.7
+  },
+  "garage.car": {
+    "seed": 67,
+    "say": "부릉부릉~ 자동차!",
+    "speed": 0.8
+  },
+  "garage.bus": {
+    "seed": 23,
+    "say": "빵빵~ 버스!",
+    "speed": 0.8
+  },
+  "garage.fire": {
+    "seed": 11,
+    "say": "삐뽀삐뽀~ 소방차!",
+    "speed": 0.8
+  },
+  "garage.police": {
+    "seed": 23,
+    "say": "애앵~ 경찰차!",
+    "speed": 0.8
+  },
+  "garage.truck": {
+    "seed": 23,
+    "say": "부릉부릉~ 트럭!",
+    "speed": 0.8
+  },
+  "garage.tractor": {
+    "seed": 11,
+    "say": "털털털~ 트랙터!",
+    "speed": 0.8
+  },
+  "garage.train": {
+    "seed": 11,
+    "say": "칙칙폭폭~ 기차!",
+    "speed": 0.8
+  },
+  "garage.plane": {
+    "seed": 11,
+    "say": "슈웅~ 비행기!",
+    "speed": 0.8
+  },
+  "garage.wash.scrub": {
+    "seed": 11,
+    "say": "거품으로 쓱싹쓱싹 문질러!",
+    "speed": 0.8
+  },
+  "garage.wash.rinse": {
+    "seed": 11,
+    "say": "이제 물을 뿌려!",
+    "speed": 0.8
+  },
+  "garage.wash.shine": {
+    "seed": 11,
+    "say": "와, 반짝반짝 깨끗해졌다!",
+    "speed": 0.8
+  },
+  "word.where": {
+    "seed": 11,
+    "say": "어디 있지?",
+    "speed": 0.8
+  },
+  "word.apple": {
+    "seed": 11,
+    "say": "사과",
+    "speed": 0.7
+  },
+  "word.banana": {
+    "seed": 23,
+    "say": "바나나",
+    "speed": 0.7
+  },
+  "word.grape": {
+    "seed": 11,
+    "say": "포도",
+    "speed": 0.7
+  },
+  "word.strawberry": {
+    "seed": 11,
+    "say": "딸기",
+    "speed": 0.7
+  },
+  "word.watermelon": {
+    "seed": 11,
+    "say": "수박",
+    "speed": 0.7
+  },
+  "word.carrot": {
+    "seed": 11,
+    "say": "당근",
+    "speed": 0.7
+  },
+  "word.milk": {
+    "seed": 11,
+    "say": "우유",
+    "speed": 0.7
+  },
+  "word.bread": {
+    "seed": 11,
+    "say": "빵",
+    "speed": 0.7
+  },
+  "word.cow": {
+    "seed": 23,
+    "say": "소",
+    "speed": 0.7
+  },
+  "word.pig": {
+    "seed": 11,
+    "say": "돼지",
+    "speed": 0.7
+  },
+  "word.chick": {
+    "seed": 11,
+    "say": "병아리",
+    "speed": 0.7
+  },
+  "word.sheep": {
+    "seed": 11,
+    "say": "양",
+    "speed": 0.7
+  },
+  "word.duck": {
+    "seed": 11,
+    "say": "오리",
+    "speed": 0.7
+  },
+  "word.horse": {
+    "seed": 11,
+    "say": "말",
+    "speed": 0.7
+  },
+  "word.dog": {
+    "seed": 11,
+    "say": "강아지",
+    "speed": 0.7
+  },
+  "word.cat": {
+    "seed": 11,
+    "say": "고양이",
+    "speed": 0.7
+  },
+  "word.car": {
+    "seed": 11,
+    "say": "자동차",
+    "speed": 0.7
+  },
+  "word.bus": {
+    "seed": 11,
+    "say": "버스",
+    "speed": 0.7
+  },
+  "word.train": {
+    "seed": 11,
+    "say": "기차",
+    "speed": 0.7
+  },
+  "word.plane": {
+    "seed": 11,
+    "say": "비행기",
+    "speed": 0.7
+  },
+  "word.boat": {
+    "seed": 11,
+    "say": "배",
+    "speed": 0.7
+  },
+  "word.bike": {
+    "seed": 11,
+    "say": "자전거",
+    "speed": 0.7
+  },
+  "word.ball": {
+    "seed": 97,
+    "say": "공!",
+    "speed": 0.7
+  },
+  "word.book": {
+    "seed": 11,
+    "say": "책",
+    "speed": 0.7
+  },
+  "word.pencil": {
+    "seed": 11,
+    "say": "연필",
+    "speed": 0.7
+  },
+  "word.bag": {
+    "seed": 11,
+    "say": "가방",
+    "speed": 0.7
+  },
+  "word.umbrella": {
+    "seed": 11,
+    "say": "우산",
+    "speed": 0.7
+  },
+  "word.clock": {
+    "seed": 11,
+    "say": "시계",
+    "speed": 0.7
+  },
+  "word.chair": {
+    "seed": 11,
+    "say": "의자",
+    "speed": 0.7
+  },
+  "word.cup": {
+    "seed": 11,
+    "say": "컵",
+    "speed": 0.7
+  },
+  "word.hat": {
+    "seed": 11,
+    "say": "모자",
+    "speed": 0.7
+  },
+  "word.shoes": {
+    "seed": 11,
+    "say": "신발",
+    "speed": 0.7
+  },
+  "word.socks": {
+    "seed": 11,
+    "say": "양말",
+    "speed": 0.7
+  },
+  "word.hand": {
+    "seed": 11,
+    "say": "손",
+    "speed": 0.7
+  },
+  "word.eyes": {
+    "seed": 11,
+    "say": "눈",
+    "speed": 0.7
+  },
+  "word.foot": {
+    "seed": 11,
+    "say": "발",
+    "speed": 0.7
+  },
+  "word.sun": {
+    "seed": 11,
+    "say": "해",
+    "speed": 0.7
+  },
+  "word.moon": {
+    "seed": 11,
+    "say": "달",
+    "speed": 0.7
+  },
+  "word.star": {
+    "seed": 11,
+    "say": "별",
+    "speed": 0.7
+  },
+  "word.flower": {
+    "seed": 37,
+    "say": "꽃",
+    "speed": 0.7
+  },
+  "word.tree": {
+    "seed": 11,
+    "say": "나무",
+    "speed": 0.7
+  },
+  "word.rain": {
+    "seed": 11,
+    "say": "비",
+    "speed": 0.7
+  }
+}

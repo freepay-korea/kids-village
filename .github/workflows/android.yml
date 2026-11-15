@@ -31,6 +31,8 @@ jobs:
       # ubuntu-latest 러너에는 Android SDK가 이미 들어 있다 (ANDROID_HOME). 부족한 플랫폼·빌드툴은 Gradle이 받는다.
 
       - run: npm ci
+      # 모든 대사에 음성 파일이 있는지 (출시 빌드에는 임시 TTS가 없다)
+      - run: npm run check:voice
 
       # 앱용 빌드(base=/) + Capacitor 동기화 (android/app/src/main/assets/public 생성)
       - run: npm run build:app

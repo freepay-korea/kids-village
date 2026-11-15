@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core'
 import { App } from '@capacitor/app'
 import { stop } from './voice'
+import { refreshBgm } from './bgm'
 
 /**
  * 앱(Capacitor)에서만 동작하는 것들.
@@ -14,5 +15,6 @@ export function setupNative(goHome: () => void) {
   })
   void App.addListener('appStateChange', ({ isActive }) => {
     if (!isActive) stop()
+    refreshBgm()
   })
 }

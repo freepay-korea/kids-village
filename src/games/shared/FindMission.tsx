@@ -77,7 +77,7 @@ export function FindMission({ items, promptKey, rounds = 5, promptFirst = true, 
     const [first, second] = promptFirst ? [promptKey, target.questionKey] : [target.questionKey, promptKey]
     setSpeaking(true)
     void say(first)
-      .then(() => say(second))
+      .then((ok) => ok && say(second))
       .finally(() => setSpeaking(false))
   }
 

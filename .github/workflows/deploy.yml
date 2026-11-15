@@ -22,6 +22,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # 모든 대사에 음성 파일이 있는지 (출시 빌드에는 임시 TTS가 없다)
+      - run: npm run check:voice
       - run: npm run build
       # dist/를 gh-pages 브랜치에 올린다. 저장소 Settings → Pages에서
       # Source: Deploy from a branch / gh-pages / (root) 로 한 번만 설정하면 된다.

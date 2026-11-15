@@ -4,6 +4,7 @@ import { HashRouter, Route, Routes, useLocation, useNavigate } from 'react-route
 import { useSession } from '@/core/session'
 import { usePlayTimer } from '@/core/playTimer'
 import { setupNative } from '@/core/native'
+import { setBgm, type BgmTheme } from '@/core/bgm'
 import { Village } from './Village'
 import { GameRoute } from './GameRoute'
 import { StartScreen } from './StartScreen'
@@ -33,6 +34,15 @@ function Screens() {
   const navigate = useNavigate()
   usePlayTimer()
   useEffect(() => setupNative(() => navigate('/')), [navigate])
+
+  // 화면마다 배경음. 시작 화면(소리 켜기 전)과 부모 설정에서는 끈다
+  useEffect(() => {
+    if (!started) return setBgm(null)
+    const id = location.pathname.slice(1)
+    if (id === 'settings') return setBgm(null)
+    const theme: BgmTheme = id === '' ? 'village' : id === 'stickers' ? 'stickers' : (id as BgmTheme)
+    setBgm(theme)
+  }, [started, location.pathname])
 
   return (
     <AnimatePresence mode="wait" initial={false}>
