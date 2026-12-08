@@ -7,8 +7,12 @@ export function HomeButton({ onClick }: { onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-label="마을로 돌아가기"
-      className="btn-3d absolute top-3 left-3 z-50 flex h-touch w-touch items-center justify-center rounded-full"
-      style={{ ['--btn' as string]: '#ffffff' }}
+      className="btn-3d absolute z-50 flex h-touch w-touch items-center justify-center rounded-full"
+      style={{
+        ['--btn' as string]: '#ffffff',
+        left: 'calc(12px + var(--safe-l))',
+        top: 'calc(12px + var(--safe-t))',
+      }}
       initial={{ scale: 0, rotate: -40 }}
       animate={{ scale: 1, rotate: 0 }}
       transition={{ type: 'spring', stiffness: 400, damping: 18, delay: 0.2 }}

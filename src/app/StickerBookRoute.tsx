@@ -41,7 +41,8 @@ export function StickerBookRoute() {
       <HomeButton onClick={() => navigate('/')} />
 
       <motion.div
-        className="glass fixed top-3 right-4 z-30 flex items-center gap-2 rounded-full px-5 py-2 text-3xl text-cocoa"
+        className="glass fixed z-30 flex items-center gap-2 rounded-full px-5 py-2 text-3xl text-cocoa"
+        style={{ top: 'calc(12px + var(--safe-t))', right: 'calc(16px + var(--safe-r))' }}
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: 'spring', delay: 0.3 }}
@@ -51,7 +52,13 @@ export function StickerBookRoute() {
 
       {/* 펼친 책 */}
       <motion.div
-        className="absolute inset-x-6 top-16 bottom-4 overflow-y-auto rounded-[28px] border-[6px] border-[#8b5e3c] bg-[#fffaf0] p-3 shadow-[0_18px_40px_rgba(0,0,0,0.25),inset_0_0_0_6px_#f3e3c3]"
+        className="absolute overflow-y-auto rounded-[28px] border-[6px] border-[#8b5e3c] bg-[#fffaf0] p-3 shadow-[0_18px_40px_rgba(0,0,0,0.25),inset_0_0_0_6px_#f3e3c3]"
+        style={{
+          left: 'calc(24px + var(--safe-l))',
+          right: 'calc(24px + var(--safe-r))',
+          top: 'calc(64px + var(--safe-t))',
+          bottom: 'calc(16px + var(--safe-b))',
+        }}
         initial={{ y: 60, opacity: 0, rotateX: 20 }}
         animate={{ y: 0, opacity: 1, rotateX: 0 }}
         transition={{ type: 'spring', stiffness: 160, damping: 18 }}

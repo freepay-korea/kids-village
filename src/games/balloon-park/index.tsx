@@ -128,7 +128,10 @@ function Park({ mission, onComplete }: { mission: boolean; onComplete: (id: stri
     <div className="relative h-full w-full">
       <div ref={host} className="absolute inset-0" />
       {mission && task && (
-        <div className="pointer-events-none absolute top-3 left-1/2 flex -translate-x-1/2 items-center gap-4 rounded-full bg-white/85 px-5 py-2 shadow-md">
+        <div
+          className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 items-center gap-4 rounded-full bg-white/85 px-5 py-2 shadow-md"
+          style={{ top: 'calc(12px + var(--safe-t))' }}
+        >
           <div className="flex gap-1 text-2xl" aria-label={`미션 ${done} / ${MISSIONS}`}>
             {Array.from({ length: MISSIONS }, (_, i) => (
               <span key={i} style={{ opacity: i < done ? 1 : 0.25 }}>

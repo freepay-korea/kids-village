@@ -70,7 +70,10 @@ function CarWash({ onDone }: { onDone: () => void }) {
   return (
     <div className="relative h-full w-full" style={{ background: 'linear-gradient(#fdba74, #fed7aa 70%, #9ca3af 70%, #6b7280)' }}>
       <div ref={host} className="absolute inset-0 touch-none" />
-      <div className="pointer-events-none absolute top-3 left-1/2 flex -translate-x-1/2 gap-3 rounded-full bg-white/85 px-5 py-2 shadow-md">
+      <div
+        className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 gap-3 rounded-full bg-white/85 px-5 py-2 shadow-md"
+        style={{ top: 'calc(12px + var(--safe-t))' }}
+      >
         {STEPS.map((s, i) => {
           const current = s.stage === stage || (stage === 'done' && s.stage === 'shine')
           const passed = STEPS.findIndex((x) => x.stage === stage) > i || stage === 'done'

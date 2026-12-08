@@ -82,7 +82,15 @@ function Studio({ mission, onDone }: { mission: boolean; onDone: () => void }) {
   }
 
   return (
-    <div className="flex h-full w-full items-stretch gap-3 p-3 pt-16 pl-20">
+    <div
+      className="flex h-full w-full items-stretch gap-3"
+      style={{
+        paddingTop: 'calc(4rem + var(--safe-t))',
+        paddingBottom: 'calc(0.75rem + var(--safe-b))',
+        paddingLeft: 'calc(5rem + var(--safe-l))',
+        paddingRight: 'calc(0.75rem + var(--safe-r))',
+      }}
+    >
       {/* 팔레트 */}
       <div className="flex flex-col flex-wrap content-start gap-2" aria-label="팔레트">
         {paletteColors.map((c) => (
@@ -198,12 +206,21 @@ function Gallery({ onBack }: { onBack: () => void }) {
   }
 
   return (
-    <div className="h-full w-full overflow-y-auto p-4 pt-16 pl-20">
+    <div
+      className="h-full w-full overflow-y-auto"
+      style={{
+        paddingTop: 'calc(4rem + var(--safe-t))',
+        paddingBottom: 'calc(1rem + var(--safe-b))',
+        paddingLeft: 'calc(5rem + var(--safe-l))',
+        paddingRight: 'calc(1rem + var(--safe-r))',
+      }}
+    >
       <button
         type="button"
         onClick={onBack}
         aria-label="뒤로"
-        className="absolute top-3 right-3 z-40 flex h-touch w-touch items-center justify-center rounded-full bg-white/90 text-4xl shadow-lg active:scale-90"
+        className="absolute z-40 flex h-touch w-touch items-center justify-center rounded-full bg-white/90 text-4xl shadow-lg active:scale-90"
+        style={{ top: 'calc(12px + var(--safe-t))', right: 'calc(12px + var(--safe-r))' }}
       >
         <Pic emoji="↩️" className="h-9 w-9" />
       </button>

@@ -89,7 +89,13 @@ export function Village() {
         </div>
 
         {/* 건물 줄 */}
-        <div className="relative flex h-full items-end gap-4 pr-10 pb-16 pl-44">
+        <div
+          className="relative flex h-full items-end gap-4 pb-16"
+          style={{
+            paddingLeft: 'calc(11rem + var(--safe-l))',
+            paddingRight: 'calc(2.5rem + var(--safe-r))',
+          }}
+        >
           <StickerBookEntrance
             onTap={() => {
               void say('stickerbook')
@@ -118,7 +124,10 @@ export function Village() {
       </div>
 
       {/* 마스코트는 항상 왼쪽 아래 */}
-      <div className="pointer-events-none fixed bottom-2 left-4 z-30">
+      <div
+        className="pointer-events-none fixed z-30"
+        style={{ bottom: 'calc(8px + var(--safe-b))', left: 'calc(16px + var(--safe-l))' }}
+      >
         <Mascot say={bubble} size={120} />
       </div>
 
@@ -127,7 +136,8 @@ export function Village() {
         type="button"
         onClick={() => setGate(true)}
         aria-label="부모 설정"
-        className="glass fixed top-3 right-3 z-30 flex h-touch w-touch items-center justify-center rounded-full opacity-80"
+        className="glass fixed z-30 flex h-touch w-touch items-center justify-center rounded-full opacity-80"
+        style={{ top: 'calc(12px + var(--safe-t))', right: 'calc(12px + var(--safe-r))' }}
       >
         <Pic emoji="⚙️" className="h-8 w-8" />
       </button>

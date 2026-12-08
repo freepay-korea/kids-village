@@ -82,8 +82,12 @@ function BackToCategories({ onClick }: { onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-label="다른 그림 보기"
-      className="btn-3d absolute top-3 right-3 z-40 flex h-touch w-touch items-center justify-center rounded-full"
-      style={{ ['--btn' as string]: '#ffffff' }}
+      className="btn-3d absolute z-40 flex h-touch w-touch items-center justify-center rounded-full"
+      style={{
+        ['--btn' as string]: '#ffffff',
+        top: 'calc(12px + var(--safe-t))',
+        right: 'calc(12px + var(--safe-r))',
+      }}
     >
       <Pic emoji="↩️" className="h-9 w-9" />
     </button>
