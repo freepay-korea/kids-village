@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { playSfx } from '@/core/sound'
+import { ensureAudio, playSfx } from '@/core/sound'
 import { Pic } from './Pic'
 
 interface Spark {
@@ -17,6 +17,7 @@ export function TapSparkles() {
 
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
+      void ensureAudio()
       if (!e.isPrimary) return
       const id = nextId++
       setSparks((s) => [...s.slice(-8), { id, x: e.clientX, y: e.clientY }])

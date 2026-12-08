@@ -1,5 +1,6 @@
 import { Howler } from 'howler'
 import { useSettings } from './settings'
+import { onAudioRunning } from './sound'
 
 /**
  * 배경음. 건물마다 짧은 오르골풍 루프를 WebAudio로 직접 연주한다 (음원 파일·라이선스 없음).
@@ -76,6 +77,15 @@ let step = 0
 let nextTime = 0
 let master: GainNode | null = null
 let ducked = false
+let watchedCtx: AudioContext | null = null
+
+function watchCtx() {
+  const c = Howler.ctx as AudioContext | undefined
+  if (!c || c === watchedCtx) return
+  watchedCtx?.removeEventListener('statechange', apply)
+  watchedCtx = c
+  c.addEventListener('statechange', apply)
+}
 
 function level() {
   return LEVEL * useSettings.getState().volume * (ducked ? 0.3 : 1)
@@ -84,6 +94,7 @@ function level() {
 /** 마스코트가 말하는 동안에는 배경음을 작게 줄인다 */
 export function duckBgm(on: boolean) {
   ducked = on
+  watchCtx()
   const c = ctx()
   if (master && c) master.gain.setTargetAtTime(level(), c.currentTime, on ? 0.05 : 0.4)
 }
@@ -111,6 +122,7 @@ function note(c: AudioContext, out: GainNode, midi: number, t: number, dur: numb
 }
 
 function schedule() {
+  watchCtx()
   const c = ctx()
   if (!c || !current || !master) return
   const theme = themes[current]
@@ -139,25 +151,29 @@ function stop() {
   timer = null
   current = null
   const c = ctx()
-  if (master && c) {
+  if (master) {
     const old = master
-    old.gain.cancelScheduledValues(c.currentTime)
-    old.gain.setTargetAtTime(0, c.currentTime, 0.15)
-    window.setTimeout(() => old.disconnect(), 900)
+    if (c) {
+      old.gain.cancelScheduledValues(c.currentTime)
+      old.gain.setTargetAtTime(0, c.currentTime, 0.15)
+      window.setTimeout(() => old.disconnect(), 900)
+    } else {
+      old.disconnect()
+    }
   }
   master = null
 }
 
 function apply() {
+  watchCtx()
   const { bgm, volume } = useSettings.getState()
-  const target = bgm && volume > 0 && !document.hidden ? wanted : null
+  const c = ctx()
+  const target = bgm && volume > 0 && !document.hidden && c ? wanted : null
   if (target === current) {
-    const c = ctx()
     if (master && c) master.gain.setTargetAtTime(level(), c.currentTime, 0.1)
     return
   }
   stop()
-  const c = ctx()
   if (!target || !c) return
   master = c.createGain()
   master.gain.setValueAtTime(0, c.currentTime)
@@ -183,3 +199,4 @@ export function refreshBgm() {
 
 useSettings.subscribe(apply)
 document.addEventListener('visibilitychange', apply)
+onAudioRunning(apply)
