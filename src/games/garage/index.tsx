@@ -5,6 +5,7 @@ import { playSfx } from '@/core/sound'
 import { feedback } from '@/core/feedback'
 import type { GameProps } from '@/games/types'
 import { ModeSelect } from '../shared/ModeSelect'
+import { Mascot } from '@/ui/Mascot'
 import { Pic } from '@/ui/Pic'
 import { TapGallery } from '../shared/TapGallery'
 import { WashScene, type WashStage } from './washScene'
@@ -41,17 +42,21 @@ const STEPS: { stage: WashStage; icon: string; label: string }[] = [
 function CarWash({ onDone }: { onDone: () => void }) {
   const host = useRef<HTMLDivElement>(null)
   const [stage, setStage] = useState<WashStage>('scrub')
+  const [failed, setFailed] = useState(false)
   const doneRef = useRef(false)
 
   useEffect(() => {
     const el = host.current
     if (!el) return
+    let alive = true
+    const timers: number[] = []
     const scene = new WashScene({
       onStage: (s) => {
+        if (!alive) return
         setStage(s)
         if (s === 'rinse') {
           feedback.correct()
-          window.setTimeout(() => say('garage.wash.rinse'), 900)
+          timers.push(window.setTimeout(() => alive && void say('garage.wash.rinse'), 900))
         } else if (s === 'shine') {
           playSfx('sticker')
           void say('garage.wash.shine')
@@ -62,10 +67,30 @@ function CarWash({ onDone }: { onDone: () => void }) {
       },
       onTouch: (s) => playSfx(s === 'scrub' ? 'sparkle' : 'pop'),
     })
-    void scene.mount(el).then(() => say('garage.wash.scrub'))
-    return () => scene.destroy()
+    void scene.mount(el).then((ok) => {
+      if (!alive) return
+      if (!ok) {
+        setFailed(true)
+        return
+      }
+      void say('garage.wash.scrub')
+    })
+    return () => {
+      alive = false
+      for (const id of timers) window.clearTimeout(id)
+      scene.destroy()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  if (failed) {
+    return (
+      <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-6">
+        <Mascot size={140} say="곧 열려요!" />
+        <Pic emoji="🚗" className="h-20 w-20 opacity-75" />
+      </div>
+    )
+  }
 
   return (
     <div className="relative h-full w-full" style={{ background: 'linear-gradient(#fdba74, #fed7aa 70%, #9ca3af 70%, #6b7280)' }}>

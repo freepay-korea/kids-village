@@ -37,29 +37,59 @@ export class BalloonScene {
   private fx = new Container()
   private spawnTimer = 0
   private running = false
+  private destroyed = false
+  private inited = false
+  private timers = new Set<number>()
 
   constructor(private opts: SceneOptions) {}
 
-  async mount(host: HTMLElement) {
-    await this.app.init({
-      resizeTo: host,
-      backgroundAlpha: 0,
-      antialias: true,
-      resolution: Math.min(window.devicePixelRatio || 1, 2),
-      autoDensity: true,
-    })
+  async mount(host: HTMLElement): Promise<boolean> {
+    try {
+      await this.app.init({
+        resizeTo: host,
+        backgroundAlpha: 0,
+        antialias: true,
+        resolution: Math.min(window.devicePixelRatio || 1, 2),
+        autoDensity: true,
+      })
+    } catch (err) {
+      console.error('[BalloonScene] PixiJS 초기화 실패', err)
+      return false
+    }
+    this.inited = true
+    if (this.destroyed) {
+      this.safeDestroyApp()
+      return false
+    }
     host.appendChild(this.app.canvas)
     this.app.stage.addChild(this.drawClouds(), this.layer, this.fx)
     this.app.ticker.add(this.tick)
     this.running = true
     // 처음에 몇 개 미리 띄워 둔다
     for (let i = 0; i < 4; i++) this.spawn(this.app.screen.height * Math.random())
+    return true
   }
 
   destroy() {
+    if (this.destroyed) return
+    this.destroyed = true
     this.running = false
-    this.app.ticker.remove(this.tick)
-    this.app.destroy(true, { children: true })
+    for (const id of this.timers) window.clearTimeout(id)
+    this.timers.clear()
+    if (this.inited) this.safeDestroyApp()
+  }
+
+  private safeDestroyApp() {
+    try {
+      this.app.ticker.remove(this.tick)
+    } catch {
+      /* 이미 정리됨 */
+    }
+    try {
+      this.app.destroy(true, { children: true })
+    } catch {
+      /* 이미 정리됨 */
+    }
   }
 
   /** 뒤에 떠 있는 연한 구름 */
@@ -113,7 +143,11 @@ export class BalloonScene {
       // 다른 색: 터지지 않고 살짝 튕긴다
       b.g.scale.set(b.scale * 1.15)
       b.g.y += 25
-      setTimeout(() => b.g.scale.set(b.scale), 120)
+      const id = window.setTimeout(() => {
+        this.timers.delete(id)
+        if (!this.destroyed && !b.g.destroyed) b.g.scale.set(b.scale)
+      }, 120)
+      this.timers.add(id)
       this.opts.onPop(b.color)
       return
     }

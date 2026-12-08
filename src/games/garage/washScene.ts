@@ -44,17 +44,30 @@ export class WashScene {
   private lockUntil = 0
   private driving = false
   private running = false
+  private destroyed = false
+  private inited = false
+  private timers = new Set<number>()
 
   constructor(private opts: WashOptions) {}
 
-  async mount(host: HTMLElement) {
-    await this.app.init({
-      resizeTo: host,
-      backgroundAlpha: 0,
-      antialias: true,
-      resolution: Math.min(window.devicePixelRatio || 1, 2),
-      autoDensity: true,
-    })
+  async mount(host: HTMLElement): Promise<boolean> {
+    try {
+      await this.app.init({
+        resizeTo: host,
+        backgroundAlpha: 0,
+        antialias: true,
+        resolution: Math.min(window.devicePixelRatio || 1, 2),
+        autoDensity: true,
+      })
+    } catch (err) {
+      console.error('[WashScene] PixiJS 초기화 실패', err)
+      return false
+    }
+    this.inited = true
+    if (this.destroyed) {
+      this.safeDestroyApp()
+      return false
+    }
     host.appendChild(this.app.canvas)
     this.running = true
     const { width, height } = this.app.screen
@@ -101,12 +114,37 @@ export class WashScene {
     st.on('pointerup', up)
     st.on('pointerupoutside', up)
     this.app.ticker.add(this.tick)
+    return true
   }
 
   destroy() {
+    if (this.destroyed) return
+    this.destroyed = true
     this.running = false
-    this.app.ticker.remove(this.tick)
-    this.app.destroy(true, { children: true })
+    for (const id of this.timers) window.clearTimeout(id)
+    this.timers.clear()
+    if (this.inited) this.safeDestroyApp()
+  }
+
+  private safeDestroyApp() {
+    try {
+      this.app.ticker.remove(this.tick)
+    } catch {
+      /* 이미 정리됨 */
+    }
+    try {
+      this.app.destroy(true, { children: true })
+    } catch {
+      /* 이미 정리됨 */
+    }
+  }
+
+  private later(fn: () => void, ms: number) {
+    const id = window.setTimeout(() => {
+      this.timers.delete(id)
+      if (!this.destroyed) fn()
+    }, ms)
+    this.timers.add(id)
   }
 
   private touch(x: number, y: number) {
@@ -144,7 +182,7 @@ export class WashScene {
   }
 
   private setStage(stage: WashStage) {
-    if (this.stage === stage) return
+    if (this.destroyed || this.stage === stage) return
     this.stage = stage
     this.lockUntil = performance.now() + 1500
     this.opts.onStage(stage)
@@ -164,9 +202,9 @@ export class WashScene {
         this.fx.addChild(g)
         this.sparks.push({ g, vx: 0, vy: -0.5, life: 1 + Math.random(), fade: 0.015 })
       }
-      setTimeout(() => {
+      this.later(() => {
         this.driving = true
-        setTimeout(() => this.setStage('done'), 1400)
+        this.later(() => this.setStage('done'), 1400)
       }, 1600)
     }
   }
