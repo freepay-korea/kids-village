@@ -16,6 +16,18 @@ interface Particle {
   life: number
 }
 
+interface Flash {
+  g: Graphics
+  elapsed: number
+  duration: number
+}
+
+const BODY_RADIUS = 50
+const HIT_RADIUS_MULTIPLIER = 1.6
+const HIT_DOWNWARD_LEEWAY = 15
+const MIN_VISIBLE_BALLOONS = 3
+const FLASH_DURATION_SEC = 0.15
+
 export interface SceneOptions {
   onPop: (color: BalloonColor) => void
 }
@@ -33,9 +45,11 @@ export class BalloonScene {
   blocked = false
   private balloons: Balloon[] = []
   private particles: Particle[] = []
+  private flashes: Flash[] = []
   private layer = new Container()
   private fx = new Container()
   private spawnTimer = 0
+  private refillCooldown = 0
   private running = false
   private destroyed = false
   private inited = false
@@ -61,12 +75,24 @@ export class BalloonScene {
       this.safeDestroyApp()
       return false
     }
+    this.app.canvas.style.touchAction = 'none'
     host.appendChild(this.app.canvas)
     this.app.stage.addChild(this.drawClouds(), this.layer, this.fx)
+
+    // 풍선마다 개별 리스너를 두지 않고 stage 한 곳에서 가장 가까운 풍선을 판정
+    this.app.stage.eventMode = 'static'
+    this.app.stage.hitArea = this.app.screen
+    this.app.stage.cursor = 'pointer'
+    this.app.stage.on('pointerdown', this.onStageDown)
+    this.app.renderer.on('resize', this.onResize)
+
     this.app.ticker.add(this.tick)
     this.running = true
-    // 처음에 몇 개 미리 띄워 둔다
-    for (let i = 0; i < 4; i++) this.spawn(this.app.screen.height * Math.random())
+    // 처음에 화면 안에 고르게 몇 개 미리 띄워 둔다
+    const h = this.app.screen.height
+    for (let i = 0; i < 4; i++) {
+      this.spawn(h * (0.24 + i * 0.17 + Math.random() * 0.06))
+    }
     return true
   }
 
@@ -79,8 +105,34 @@ export class BalloonScene {
     if (this.inited) this.safeDestroyApp()
   }
 
+  private onResize = () => {
+    if (!this.destroyed) this.app.stage.hitArea = this.app.screen
+  }
+
+  private onStageDown = (e: FederatedPointerEvent) => {
+    if (!this.running || this.destroyed) return
+    const px = e.global.x
+    const py = e.global.y
+
+    let best: Balloon | null = null
+    let bestDist = Infinity
+    for (const b of this.balloons) {
+      const hitRadius = BODY_RADIUS * b.scale * HIT_RADIUS_MULTIPLIER
+      // 탭이 처리되는 동안 풍선이 위로 올라가는 것을 감안해 중심 아래 +15px까지 판정 원을 늘린다
+      const clampedY = Math.max(b.g.y, Math.min(b.g.y + HIT_DOWNWARD_LEEWAY, py))
+      const dist = Math.hypot(px - b.g.x, py - clampedY)
+      if (dist <= hitRadius && dist < bestDist) {
+        best = b
+        bestDist = dist
+      }
+    }
+    if (best) this.tap(best)
+  }
+
   private safeDestroyApp() {
     try {
+      this.app.stage.off('pointerdown', this.onStageDown)
+      this.app.renderer.off('resize', this.onResize)
       this.app.ticker.remove(this.tick)
     } catch {
       /* 이미 정리됨 */
@@ -112,7 +164,10 @@ export class BalloonScene {
   }
 
   private pickColor(): BalloonColor {
-    if (this.favored && Math.random() < 0.45) return this.favored
+    if (this.favored) {
+      const hasFavored = this.balloons.some((b) => b.color.id === this.favored?.id)
+      if (!hasFavored || Math.random() < 0.45) return this.favored
+    }
     return colors[Math.floor(Math.random() * colors.length)]
   }
 
@@ -123,17 +178,25 @@ export class BalloonScene {
     const g = new Graphics()
     drawBalloon(g, color.hex)
     g.scale.set(scale)
-    g.x = 60 + Math.random() * Math.max(width - 120, 1)
-    g.y = y ?? height + 80
-    g.eventMode = 'static'
-    g.cursor = 'pointer'
-    // 터치 영역을 넉넉하게 (64px 이상)
-    g.hitArea = { contains: (x: number, y: number) => x * x + (y + 10) * (y + 10) < 60 * 60 }
+    const minX = Math.min(width / 2, 70)
+    const span = Math.max(width - minX * 2, 1)
+    let x = minX + Math.random() * span
+    // 아래쪽 풍선과 너무 겹치지 않게 위치 선택
+    let bestScore = -Infinity
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const cand = minX + Math.random() * span
+      let minDist = Infinity
+      for (const b of this.balloons) {
+        if (b.g.y > height * 0.5) minDist = Math.min(minDist, Math.abs(b.g.x - cand))
+      }
+      if (minDist > bestScore) {
+        bestScore = minDist
+        x = cand
+      }
+    }
+    g.x = x
+    g.y = y ?? height + 50
     const balloon: Balloon = { g, color, vy: 0.6 + Math.random() * 0.5, phase: Math.random() * Math.PI * 2, scale }
-    g.on('pointerdown', (e: FederatedPointerEvent) => {
-      e.stopPropagation()
-      this.tap(balloon)
-    })
     this.layer.addChild(g)
     this.balloons.push(balloon)
   }
@@ -159,8 +222,17 @@ export class BalloonScene {
     const i = this.balloons.indexOf(b)
     if (i >= 0) this.balloons.splice(i, 1)
     const { x, y } = b.g
+    const radius = BODY_RADIUS * b.scale
     this.layer.removeChild(b.g)
     b.g.destroy()
+
+    // "팡" 섬광: 풍선 크기의 흰 원이 0.15초 동안 커지며 사라짐
+    const flash = new Graphics().circle(0, 0, radius).fill({ color: 0xffffff, alpha: 0.9 })
+    flash.x = x
+    flash.y = y
+    this.fx.addChild(flash)
+    this.flashes.push({ g: flash, elapsed: 0, duration: FLASH_DURATION_SEC })
+
     for (let k = 0; k < 12; k++) {
       const p = new Graphics().circle(0, 0, 4 + Math.random() * 5).fill(b.color.hex)
       p.x = x
@@ -175,9 +247,20 @@ export class BalloonScene {
   private tick = () => {
     if (!this.running) return
     const dt = this.app.ticker.deltaTime
+    const dtSec = Math.min(0.05, this.app.ticker.deltaMS / 1000)
     const { height } = this.app.screen
 
     this.spawnTimer += dt
+    this.refillCooldown = Math.max(0, this.refillCooldown - dt)
+
+    // 화면에 떠 있는 풍선이 최소 3개는 항상 보이도록 보충
+    const visibleCount = this.balloons.filter((b) => b.g.y > -20 && b.g.y < height + 60).length
+    if (visibleCount < MIN_VISIBLE_BALLOONS && this.balloons.length < 9 && this.refillCooldown <= 0) {
+      this.spawn(height + 25)
+      this.spawnTimer = 0
+      this.refillCooldown = 14
+    }
+
     const interval = 55 / this.speed
     if (this.spawnTimer > interval && this.balloons.length < 9) {
       this.spawnTimer = 0
@@ -186,13 +269,26 @@ export class BalloonScene {
 
     for (const b of [...this.balloons]) {
       b.phase += 0.03 * dt
-      b.g.y -= b.vy * this.speed * dt * 1.6
+      // 놀이·미션 전체 속도를 기존(1.6) 대비 25% 낮춘 1.2로 적용
+      b.g.y -= b.vy * this.speed * dt * 1.2
       b.g.x += Math.sin(b.phase) * 0.6 * dt
       b.g.rotation = Math.sin(b.phase) * 0.08
       if (b.g.y < -120) {
         this.balloons.splice(this.balloons.indexOf(b), 1)
         this.layer.removeChild(b.g)
         b.g.destroy()
+      }
+    }
+
+    for (const f of [...this.flashes]) {
+      f.elapsed += dtSec
+      const progress = Math.min(1, f.elapsed / f.duration)
+      f.g.scale.set(1 + progress * 0.7)
+      f.g.alpha = Math.max(0, (1 - progress) * 0.9)
+      if (f.elapsed >= f.duration) {
+        this.flashes.splice(this.flashes.indexOf(f), 1)
+        this.fx.removeChild(f.g)
+        f.g.destroy()
       }
     }
 
@@ -208,7 +304,6 @@ export class BalloonScene {
         p.g.destroy()
       }
     }
-    void height
   }
 }
 
