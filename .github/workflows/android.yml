@@ -63,3 +63,20 @@ jobs:
             main 브랜치 최신 빌드의 디버그 APK예요. 폰에서 내려받아 설치하면 돼요 ("출처를 알 수 없는 앱" 허용 필요).
             Play 스토어용 서명된 AAB는 docs/앱빌드.md를 따라 Android Studio에서 만들어요.
           files: kids-village-debug.apk
+
+      # 진단 브랜치 전용: 폰에서 받을 수 있게 apk-diag 프리릴리즈에 올린다
+      - name: Publish diagnostic APK
+        if: github.ref == 'refs/heads/diag/balloon-touch'
+        run: cp kids-village-debug.apk kids-village-diag.apk
+      - name: Upload diagnostic release
+        if: github.ref == 'refs/heads/diag/balloon-touch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-diag
+          target_commitish: ${{ github.sha }}
+          name: 진단용 APK (풍선 터치 확인)
+          prerelease: true
+          body: |
+            풍선 공원 터치 확인용 진단 빌드예요. 풍선 공원 놀이 모드 오른쪽 아래에 검은 진단 표시가 나와요.
+            풍선을 몇 번 누른 뒤 화면을 캡처해서 보내 주세요. 확인이 끝나면 일반 APK(apk-latest)로 다시 설치하면 돼요.
+          files: kids-village-diag.apk
