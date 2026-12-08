@@ -11,6 +11,7 @@ import { Pic } from '@/ui/Pic'
 import { BalloonScene } from './scene'
 import { colors, type BalloonColor } from './colors'
 import lines from './ko.json'
+import { Diag } from './Diag'
 
 registerLines(lines)
 
@@ -45,6 +46,7 @@ const MISSIONS = 3
 function Park({ mission, onComplete }: { mission: boolean; onComplete: (id: string) => void }) {
   const host = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<BalloonScene | null>(null)
+  const [diagScene, setDiagScene] = useState<BalloonScene | null>(null)
   const easy = useSettings((s) => s.easyMode)
   const [task, setTask] = useState<Task | null>(null)
   const [popped, setPopped] = useState(0)
@@ -114,6 +116,7 @@ function Park({ mission, onComplete }: { mission: boolean; onComplete: (id: stri
     let alive = true
     void scene.mount(el).then(() => {
       if (!alive) return
+      setDiagScene(scene)
       if (mission) nextTask(0)
     })
     return () => {
@@ -127,6 +130,7 @@ function Park({ mission, onComplete }: { mission: boolean; onComplete: (id: stri
   return (
     <div className="relative h-full w-full">
       <div ref={host} className="absolute inset-0" />
+      <Diag scene={diagScene} />
       {mission && task && (
         <div className="pointer-events-none absolute top-3 left-1/2 flex -translate-x-1/2 items-center gap-4 rounded-full bg-white/85 px-5 py-2 shadow-md">
           <div className="flex gap-1 text-2xl" aria-label={`미션 ${done} / ${MISSIONS}`}>

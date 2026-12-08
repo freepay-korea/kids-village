@@ -37,6 +37,9 @@ export class BalloonScene {
   private fx = new Container()
   private spawnTimer = 0
   private running = false
+  /** 진단용 콜백 (diag 브랜치 전용) */
+  onDiag: ((kind: 'stage' | 'pop', info?: string) => void) | null = null
+  private mark = new Graphics()
 
   constructor(private opts: SceneOptions) {}
 
@@ -49,7 +52,26 @@ export class BalloonScene {
       autoDensity: true,
     })
     host.appendChild(this.app.canvas)
-    this.app.stage.addChild(this.drawClouds(), this.layer, this.fx)
+    this.app.stage.addChild(this.drawClouds(), this.layer, this.fx, this.mark)
+    // 진단: 화면 전체에서 PixiJS가 받은 터치 위치를 빨간 십자로 표시하고, 가장 가까운 풍선까지 거리를 보고
+    this.app.stage.eventMode = 'static'
+    this.app.stage.hitArea = this.app.screen
+    this.app.stage.on('pointerdowncapture', (e: FederatedPointerEvent) => {
+      const { x, y } = e.global
+      this.mark.clear()
+      this.mark.moveTo(x - 18, y).lineTo(x + 18, y).moveTo(x, y - 18).lineTo(x, y + 18).stroke({ width: 4, color: 0xff0000 })
+      let best = Infinity
+      let local = ''
+      for (const b of this.balloons) {
+        const d = Math.hypot(b.g.x - x, b.g.y - y)
+        if (d < best) {
+          best = d
+          const l = b.g.toLocal({ x, y })
+          local = `${Math.round(d)}px (local ${Math.round(l.x)},${Math.round(l.y)} scale ${b.g.scale.x.toFixed(2)} at ${Math.round(b.g.x)},${Math.round(b.g.y)})`
+        }
+      }
+      this.onDiag?.('stage', `pixi ${Math.round(x)},${Math.round(y)} → ${local || '풍선 없음'} / 풍선 ${this.balloons.length}개`)
+    })
     this.app.ticker.add(this.tick)
     this.running = true
     // 처음에 몇 개 미리 띄워 둔다
@@ -118,6 +140,7 @@ export class BalloonScene {
       return
     }
     this.pop(b)
+    this.onDiag?.('pop')
     this.opts.onPop(b.color)
   }
 
