@@ -3,6 +3,8 @@ import { AnimatePresence, motion, useMotionValue, useTransform } from 'framer-mo
 import { useNavigate } from 'react-router-dom'
 import { games } from '@/games/registry'
 import { useSession } from '@/core/session'
+import { useSettings } from '@/core/settings'
+import { useKidLock } from '@/core/kidLock'
 import { useStickers } from '@/core/stickers'
 import { playSfx } from '@/core/sound'
 import { lineText, say } from '@/core/voice'
@@ -23,6 +25,8 @@ export function Village() {
   const [bubble, setBubble] = useState<string | undefined>()
   const [gate, setGate] = useState(false)
   const evening = useSession((s) => s.evening)
+  const kidLockPref = useSettings((s) => s.kidLock)
+  const kidLock = useKidLock()
   const earned = useStickers((s) => s.earned)
   const scroller = useRef<HTMLDivElement>(null)
 
@@ -132,15 +136,38 @@ export function Village() {
       </div>
 
       {/* 어른용 설정 버튼: 작고 구석에. 눌러도 덧셈 문제를 풀어야 열린다 */}
-      <button
-        type="button"
-        onClick={() => setGate(true)}
-        aria-label="부모 설정"
-        className="glass fixed z-30 flex h-touch w-touch items-center justify-center rounded-full opacity-80"
+      <div
+        className="fixed z-30 flex items-center gap-2"
         style={{ top: 'calc(12px + var(--safe-t))', right: 'calc(12px + var(--safe-r))' }}
       >
-        <Pic emoji="⚙️" className="h-8 w-8" />
-      </button>
+        {kidLock.supported && kidLockPref && !kidLock.locked && (
+          <span
+            aria-label="아이 잠금 꺼짐"
+            className="glass pointer-events-none flex h-10 w-10 items-center justify-center rounded-full opacity-85"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="#5b3a1e"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="4" y="11" width="16" height="10" rx="2.5" fill="#fde68a" />
+              <path d="M8 11V7a4 4 0 0 1 7.6-1.7" />
+            </svg>
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={() => setGate(true)}
+          aria-label="부모 설정"
+          className="glass flex h-touch w-touch items-center justify-center rounded-full opacity-80"
+        >
+          <Pic emoji="⚙️" className="h-8 w-8" />
+        </button>
+      </div>
       <AnimatePresence>
         {gate && <ParentGate onPass={() => navigate('/settings')} onClose={() => setGate(false)} />}
       </AnimatePresence>

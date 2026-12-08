@@ -45,6 +45,11 @@ npm run build && npm run smoke   # 브라우저로 시작 → 다섯 건물 미�
 
 `main`에 push하면 GitHub Actions가 테스트용 APK를 만들어 Releases에 올려요. Play 스토어용 서명 AAB는 `npm run build:app` 후 Android Studio에서 만들어요. 자세한 순서는 [docs/앱빌드.md](docs/앱빌드.md)에 있어요.
 
+**아이 잠금 (앱 고정, 안드로이드 앱 전용)**
+- 마을 오른쪽 위 ⚙️(부모 설정, 덧셈 문제 통과)에서 **아이 잠금 (앱 고정)**을 켜고 시스템 확인 창을 누르면 홈·최근 앱·알림창이 막혀요.
+- 폰 설정 → 보안 → 기타 보안 설정 → 앱 고정에서 **고정 해제 전에 PIN 요청**을 켜 두면 아이가 잠금을 풀 수 없어요.
+- 잠금은 부모 설정의 **잠금 풀기** 버튼이나 안드로이드 앱 고정 해제 제스처로 풀 수 있어요.
+
 ## 배포
 
 `main`에 push하면 GitHub Actions가 빌드 결과를 `gh-pages` 브랜치에 올려요.

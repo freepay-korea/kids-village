@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import { useSession } from '@/core/session'
+import { useSettings } from '@/core/settings'
+import { getKidLockStatus, isKidLockSupported } from '@/core/kidLock'
 import { unlockAudio } from '@/core/sound'
 import { say } from '@/core/voice'
 import { Mascot } from '@/ui/Mascot'
@@ -14,6 +16,12 @@ export function StartScreen() {
 
   const onStart = async () => {
     await unlockAudio()
+    // 부모가 아이 잠금을 켜 둔 경우 현재 고정 상태만 확인한다.
+    // 고정이 이미 켜져 있으면 그대로 두고, 풀려 있더라도 아이 앞에 시스템 확인 창을 자동으로 띄우지 않는다
+    // (대신 마을 오른쪽 위 부모 설정 버튼 옆 자물쇠 표시로 부모에게 알린다).
+    if (isKidLockSupported() && useSettings.getState().kidLock) {
+      void getKidLockStatus()
+    }
     start()
     void say('welcome')
   }

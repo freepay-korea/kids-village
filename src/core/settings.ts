@@ -13,6 +13,8 @@ export interface Settings {
   /** 놀이 시간 알림. 0이면 끔 */
   playTimeMinutes: PlayTimeMinutes
   haptics: boolean
+  /** 아이 잠금(안드로이드 앱 고정) 부모 선택 기억 */
+  kidLock: boolean
 }
 
 interface SettingsState extends Settings {
@@ -28,6 +30,7 @@ export const useSettings = create<SettingsState>()(
       easyMode: false,
       playTimeMinutes: 0,
       haptics: true,
+      kidLock: false,
       set: (patch) => set(patch),
     }),
     { name: 'kv-settings', storage: deviceStorage },

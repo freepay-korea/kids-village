@@ -518,6 +518,7 @@ try {
   await page.waitForTimeout(800)
   await shot('settings')
   ok('부모 잠금: 덧셈 문제 통과 → 설정', true, prompt)
+  ok('웹 부모 설정: 아이 잠금 항목 숨김', (await page.locator('text=아이 잠금').count()) === 0)
   await tap('배경음')
   await page.waitForTimeout(300)
   await home()
