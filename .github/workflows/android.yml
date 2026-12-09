@@ -63,3 +63,19 @@ jobs:
             main 브랜치 최신 빌드의 디버그 APK예요. 폰에서 내려받아 설치하면 돼요 ("출처를 알 수 없는 앱" 허용 필요).
             Play 스토어용 서명된 AAB는 docs/앱빌드.md를 따라 Android Studio에서 만들어요.
           files: kids-village-debug.apk
+
+      # 검수 브랜치 전용: 폰 확인용 APK를 apk-review 프리릴리즈에 올린다 (main에는 합치지 않음)
+      - name: Prepare review APK
+        if: github.ref == 'refs/heads/review/gemini-work-01'
+        run: cp kids-village-debug.apk kids-village-review.apk
+      - name: Upload review release
+        if: github.ref == 'refs/heads/review/gemini-work-01'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-review
+          target_commitish: ${{ github.sha }}
+          name: 검수용 APK (gemini/work-01)
+          prerelease: true
+          body: |
+            제미나이 작업(gemini/work-01) 폰 확인용 빌드예요. 소리 끊김, 왼쪽 빈 띠, 풍선 판정, 아이 잠금이 들어 있어요.
+          files: kids-village-review.apk
